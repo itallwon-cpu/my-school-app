@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ผลคะแนน</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>ผลคะแนน: <%= quiz.title %></h1>
+    <p>คุณทำได้ <%= score %> คะแนน จากทั้งหมด <%= totalQuestions %> คะแนน</p>
+    <br>
+    <a href="/dashboard/<%= student_id %>">กลับสู่แดชบอร์ด</a>
+</body>
+</html>

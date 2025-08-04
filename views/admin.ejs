@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>...</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>หน้าสำหรับคุณครู</title>
+</head>
+<body>
+    <h1>หน้าสำหรับคุณครู</h1>
+
+    <hr>
+
+    <h2>รายชื่อนักเรียนทั้งหมด</h2>
+    <table border="1" style="width:100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>รหัสประจำตัว</th>
+                <th>ชื่อ-สกุล</th>
+                <th>จัดการ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <%# ใช้ Loop แสดงข้อมูลนักเรียนทุกคนที่ถูกส่งมา %>
+            <% students.forEach(student => { %>
+                <tr>
+                    <td><%= student.student_id %></td>
+                    <td><%= student.full_name %></td>
+                    <td>
+                        <form action="/delete_student" method="POST" style="display:inline;">
+                            <input type="hidden" name="id" value="<%= student.id %>">
+                            <button type="submit">ลบ</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>เพิ่มนักเรียนใหม่</h2>
+    <form action="/add_student" method="POST">
+        <div>
+            <label for="student_id">รหัสประจำตัว:</label>
+            <input type="text" name="student_id" required>
+        </div>
+        <div style="margin-top: 8px;">
+            <label for="full_name">ชื่อ-สกุล:</label>
+            <input type="text" name="full_name" required>
+        </div>
+        <button type="submit" style="margin-top: 8px;">เพิ่มนักเรียน</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>จัดการแบบทดสอบ</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>จัดการแบบทดสอบ</h1>
+    <a href="/admin">กลับไปหน้าจัดการนักเรียน</a>
+    <hr>
+    <h2>รายการแบบทดสอบ</h2>
+    <ul>
+        <% quizzes.forEach(quiz => { %>
+            <li>
+                <a href="/admin/quiz/<%= quiz.id %>"><%= quiz.title %></a>
+            </li>
+        <% }); %>
+    </ul>
+    <hr>
+    <h2>สร้างแบบทดสอบใหม่</h2>
+    <form action="/admin/add_quiz" method="POST">
+        <label for="title">ชื่อแบบทดสอบ:</label>
+        <input type="text" name="title" required>
+        <button type="submit">สร้าง</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>แดชบอร์ด</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>สวัสดี, <%= student.full_name %>!</h1>
+    <a href="/">ออกจากระบบ</a>
+    <hr>
+    <h2>แบบทดสอบที่มีให้ทำ</h2>
+    <ul>
+        <% quizzes.forEach(quiz => { %>
+            <li>
+                <a href="/quiz/start/<%= quiz.id %>/student/<%= student.id %>"><%= quiz.title %></a>
+            </li>
+        <% }); %>
+    </ul>
+</body>
+</html>

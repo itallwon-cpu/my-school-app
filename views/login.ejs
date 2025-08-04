@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>เข้าสู่ระบบ</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>ระบบจัดการเรียนการสอน</h1>
+    
+    <form action="/login" method="POST">
+        <label for="student_id">รหัสประจำตัวนักเรียน:</label>
+        <input type="text" id="student_id" name="student_id" required>
+        <button type="submit">เข้าสู่ระบบ</button>
+    </form>
+    
+    <%# This part will only show if there is an error %>
+    <% if (typeof error !== 'undefined' && error) { %>
+        <p style="color: red;"><%= error %></p>
+    <% } %>
+</body>
+</html>
